@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oral Planche SII — Fiche de révision ENSAM</title>
+
+<!-- KaTeX -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+<style>
+:root{
+  --bg:#0d1117; --bg2:#161b22; --bg3:#1c2330; --panel:#161b22;
+  --txt:#e6edf3; --txt-dim:#9aa6b2; --txt-faint:#6e7781;
+  --border:#272e3a; --border2:#30394a;
+  --accent:#58a6ff; --accent2:#79c0ff;
+  --green:#3fb950; --green-bg:rgba(63,185,80,.12);
+  --red:#f85149; --red-bg:rgba(248,81,73,.10);
+  --amber:#d29922; --amber-bg:rgba(210,153,34,.12);
+  --purple:#bc8cff; --purple-bg:rgba(188,140,255,.12);
+  --cyan:#39c5cf; --cyan-bg:rgba(57,197,207,.12);
+  --shadow:0 8px 30px rgba(0,0,0,.4);
+  --radius:14px;
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+:root.light{
+  --bg:#f6f8fa; --bg2:#ffffff; --bg3:#eef1f5; --panel:#ffffff;
+  --txt:#1f2328; --txt-dim:#57606a; --txt-faint:#8c959f;
+  --border:#d8dee4; --border2:#c8d1da;
+  --accent:#0969da; --accent2:#0550ae;
+  --green:#1a7f37; --green-bg:rgba(26,127,55,.10);
+  --red:#cf222e; --red-bg:rgba(207,34,46,.08);
+  --amber:#9a6700; --amber-bg:rgba(154,103,0,.10);
+  --purple:#8250df; --purple-bg:rgba(130,80,223,.10);
+  --cyan:#1b7c83; --cyan-bg:rgba(27,124,131,.10);
+  --shadow:0 6px 24px rgba(140,149,159,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--txt); font-family:var(--sans);
+  line-height:1.6; font-size:15px; -webkit-font-smoothing:antialiased;
+  transition:background .25s,color .25s;
+}
+
+/* ---------- HEADER ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.head-inner{
+  max-width:1180px; margin:0 auto; padding:14px 22px;
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.logo{
+  width:42px;height:42px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--purple));
+  display:grid;place-items:center;font-weight:800;color:#fff;font-size:17px;
+  box-shadow:0 4px 14px rgba(88,166,255,.35);
+}
+.brand h1{font-size:17px;font-weight:700;letter-spacing:-.2px;line-height:1.2}
+.brand p{font-size:12px;color:var(--txt-dim);font-weight:500}
+.head-tools{display:flex;align-items:center;gap:10px}
+.search-box{
+  position:relative;
+}
+.search-box input{
+  background:var(--bg2);border:1px solid var(--border);color:var(--txt);
+  padding:8px 12px 8px 32px;border-radius:9px;font-size:13px;width:190px;
+  font-family:var(--sans);transition:border .2s,width .2s;
+}
+.search-box input:focus{outline:none;border-color:var(--accent);width:230px}
+.search-box svg{
+  position:absolute;left:9px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;color:var(--txt-faint);pointer-events:none;
+}
+.theme-btn{
+  background:var(--bg2);border:1px solid var(--border);color:var(--txt);
+  width:40px;height:38px;border-radius:9px;cursor:pointer;font-size:17px;
+  display:grid;place-items:center;transition:.2s;
+}
+.theme-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+
+/* ---------- TABS ---------- */
+.tabs-wrap{
+  max-width:1180px;margin:0 auto;padding:0 22px;
+  display:flex;gap:8px;border-bottom:1px solid var(--border);overflow-x:auto;
+}
+.tab{
+  background:none;border:none;color:var(--txt-dim);cursor:pointer;
+  padding:14px 18px;font-size:14px;font-weight:600;font-family:var(--sans);
+  border-bottom:2.5px solid transparent;white-space:nowrap;
+  display:flex;align-items:center;gap:9px;transition:.18s;
+}
+.tab:hover{color:var(--txt)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .tnum{
+  width:22px;height:22px;border-radius:6px;background:var(--bg3);
+  display:grid;place-items:center;font-size:12px;font-weight:700;
+}
+.tab.active .tnum{background:var(--accent);color:#fff}
+
+/* ---------- LAYOUT ---------- */
+.layout{max-width:1180px;margin:0 auto;padding:26px 22px 80px;display:flex;gap:30px}
+.sidebar{
+  width:230px;flex-shrink:0;position:sticky;top:118px;align-self:flex-start;
+  max-height:calc(100vh - 140px);overflow-y:auto;
+}
+.sidebar h3{
+  font-size:11px;text-transform:uppercase;letter-spacing:.8px;
+  color:var(--txt-faint);margin-bottom:10px;font-weight:700;padding-left:10px;
+}
+.side-link{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:8px;color:var(--txt-dim);
+  cursor:pointer;font-size:13.5px;font-weight:500;text-decoration:none;
+  transition:.15s;border-left:2px solid transparent;
+}
+.side-link:hover{background:var(--bg2);color:var(--txt)}
+.side-link.active{background:var(--bg2);color:var(--accent);border-left-color:var(--accent)}
+.side-dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55;flex-shrink:0}
+.content{flex:1;min-width:0}
+.panel{display:none;animation:fade .3s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- INTRO BANNER ---------- */
+.part-banner{
+  border-radius:var(--radius);padding:22px 24px;margin-bottom:26px;
+  border:1px solid var(--border);position:relative;overflow:hidden;
+  background:var(--bg2);
+}
+.part-banner::before{
+  content:'';position:absolute;inset:0;opacity:.06;pointer-events:none;
+}
+.pb-1::before{background:linear-gradient(135deg,var(--accent),transparent 60%)}
+.pb-2::before{background:linear-gradient(135deg,var(--purple),transparent 60%)}
+.pb-3::before{background:linear-gradient(135deg,var(--cyan),transparent 60%)}
+.part-banner h2{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px;position:relative}
+.part-banner .sub{color:var(--txt-dim);font-size:14px;position:relative;max-width:760px}
+.part-banner .timing{
+  display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+  font-size:12px;font-weight:600;color:var(--amber);
+  background:var(--amber-bg);padding:5px 11px;border-radius:20px;position:relative;
+}
+
+/* ---------- SECTION ---------- */
+.section{margin-bottom:36px;scroll-margin-top:130px}
+.section-head{
+  display:flex;align-items:center;gap:12px;margin-bottom:16px;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
+}
+.section-head .ico{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  font-size:17px;flex-shrink:0;
+}
+.section-head h3{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.section-head .cnt{
+  margin-left:auto;font-size:11px;color:var(--txt-faint);
+  background:var(--bg3);padding:3px 9px;border-radius:12px;font-weight:600;
+}
+
+/* ---------- CARD ---------- */
+.card{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  margin-bottom:14px;overflow:hidden;transition:border .2s,box-shadow .2s;
+}
+.card:hover{border-color:var(--border2)}
+.card-head{
+  display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;
+  user-select:none;
+}
+.card-head:hover{background:var(--bg3)}
+.card-head .ttl{font-weight:650;font-size:15px;flex:1;letter-spacing:-.1px}
+.card-head .badge{
+  font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;
+  text-transform:uppercase;letter-spacing:.4px;
+}
+.b-liaison{background:var(--accent);color:#fff}
+.b-meca{background:var(--purple);color:#fff}
+.b-fab{background:var(--cyan);color:#fff}
+.chev{
+  width:20px;height:20px;color:var(--txt-faint);transition:transform .25s;flex-shrink:0;
+}
+.card.open .chev{transform:rotate(180deg)}
+.card-body{
+  max-height:0;overflow:hidden;transition:max-height .35s ease;
+}
+.card.open .card-body{max-height:4000px}
+.card-body-inner{padding:4px 18px 20px;border-top:1px solid var(--border)}
+
+/* mini info row for liaisons */
+.liaison-meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;margin:16px 0;
+}
+.meta-box{
+  background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px;
+}
+.meta-box .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--txt-faint);font-weight:700;margin-bottom:4px}
+.meta-box .val{font-size:14px;font-weight:600}
+.dof-vis{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.dof{
+  font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;font-family:var(--mono);
+}
+.dof.free{background:var(--green-bg);color:var(--green);border:1px solid var(--green)}
+.dof.block{background:var(--red-bg);color:var(--red);border:1px solid var(--red);opacity:.7}
+
+/* oral block */
+.oral{
+  background:linear-gradient(180deg,var(--green-bg),transparent);
+  border:1px solid var(--green);border-left-width:3px;border-radius:10px;
+  padding:14px 16px;margin:14px 0;
+}
+.oral .oh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px}
+.oral p{font-size:14.5px;line-height:1.65}
+.oral .quote{font-style:italic;color:var(--txt)}
+
+.must{margin:14px 0}
+.must .mh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px}
+.must ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.must li{display:flex;gap:9px;font-size:14px;align-items:flex-start}
+.must li::before{content:'▸';color:var(--accent);font-weight:700;flex-shrink:0}
+
+.warn{
+  background:var(--red-bg);border:1px solid var(--red);border-left-width:3px;
+  border-radius:10px;padding:13px 16px;margin:14px 0;
+}
+.warn .wh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px}
+.warn ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.warn li{display:flex;gap:9px;font-size:13.5px;align-items:flex-start}
+.warn li::before{content:'✕';color:var(--red);font-weight:700;flex-shrink:0;font-size:12px}
+
+.tip{
+  background:var(--amber-bg);border:1px solid var(--amber);border-left-width:3px;
+  border-radius:10px;padding:13px 16px;margin:14px 0;font-size:13.5px;
+}
+.tip .th{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
+
+p.body{font-size:14.5px;margin:10px 0;color:var(--txt)}
+.kw{color:var(--accent2);font-weight:600}
+.formula-block{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:12px 0;overflow-x:auto}
+.tag-row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.tag{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:7px;background:var(--bg3);color:var(--txt-dim);border:1px solid var(--border)}
+
+table.cmp{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 12px;text-align:left}
+table.cmp th{background:var(--bg3);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--txt-dim)}
+table.cmp tr:hover td{background:var(--bg3)}
+
+/* method timeline */
+.timeline{position:relative;padding-left:34px;margin:18px 0}
+.timeline::before{content:'';position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--border2)}
+.tl-step{position:relative;margin-bottom:18px}
+.tl-step::before{
+  content:'';position:absolute;left:-28px;top:3px;width:14px;height:14px;border-radius:50%;
+  background:var(--accent);border:3px solid var(--bg);
+}
+.tl-step h4{font-size:15px;font-weight:700;margin-bottom:5px}
+.tl-step p{font-size:13.5px;color:var(--txt-dim)}
+
+.note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.note-card{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:14px}
+.note-card h4{font-size:13px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.note-card p{font-size:13px;color:var(--txt-dim)}
+.note-card .pts{font-size:11px;color:var(--amber);font-weight:700;margin-top:6px}
+
+.hidden{display:none !important}
+.no-result{text-align:center;color:var(--txt-faint);padding:40px;font-size:14px}
+
+footer{max-width:1180px;margin:0 auto;padding:30px 22px;border-top:1px solid var(--border);color:var(--txt-faint);font-size:12.5px;text-align:center}
+
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:var(--txt-faint)}
+::-webkit-scrollbar-track{background:transparent}
+
+@media(max-width:900px){
+  .sidebar{display:none}
+  .search-box input{width:130px}
+  .search-box input:focus{width:150px}
+  .brand p{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="logo">SII</div>
+      <div>
+        <h1>Oral Planche — SII</h1>
+        <p>Ce qu'il faut dire au jury · ENSAM Arts &amp; Métiers · PT</p>
+      </div>
+    </div>
+    <div class="head-tools">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="search" placeholder="Rechercher une notion…" autocomplete="off">
+      </div>
+      <button class="theme-btn" id="themeBtn" title="Changer de thème">🌙</button>
+    </div>
+  </div>
+  <div class="tabs-wrap" id="tabs">
+    <button class="tab active" data-tab="p1"><span class="tnum">1</span>Analyse du système</button>
+    <button class="tab" data-tab="p2"><span class="tnum">2</span>Modélisation</button>
+    <button class="tab" data-tab="p3"><span class="tnum">3</span>Conception &amp; Matériaux</button>
+    <button class="tab" data-tab="p0"><span class="tnum">★</span>Méthode &amp; Notation</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content" id="content">
+
+  <!-- ============ PARTIE 1 ============ -->
+  <section class="panel active" id="p1" data-title="Analyse du système">
+    <div class="part-banner pb-1">
+      <h2>Partie 1 — Analyse de l'ensemble mécanique</h2>
+      <p class="sub">Comprendre et présenter le système : exigences, interactions extérieures, flux, fonctionnement global et détaillé, classes d'équivalence, liaisons, étanchéité/lubrification, schémas. Noté <strong>/6</strong>. C'est ici qu'on gagne les points « faciles » — il faut être rapide, clair et structuré.</p>
+      <span class="timing">⏱ ~20 min à l'oral · aller vite, ne pas s'enliser</span>
+    </div>
+
+    <!-- SysML / Exigences -->
+    <section class="section" id="s-sysml">
+      <div class="section-head">
+        <div class="ico" style="background:var(--accent-bg,rgba(88,166,255,.12));color:var(--accent)">📋</div>
+        <h3>SysML &amp; Diagramme des exigences</h3>
+        <span class="cnt">5 fiches</span>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Les 3 types d'exigences (classer une exigence)</span><span class="badge b-liaison">Exigences</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Le jury demande quasi systématiquement de <span class="kw">classer des exigences</span> à partir du diagramme des exigences (REQ). Trois catégories, à connaître par cœur :</p>
+          <div class="liaison-meta">
+            <div class="meta-box"><div class="lbl">Fonctionnelle</div><div class="val">Ce que le système <em>doit faire</em></div></div>
+            <div class="meta-box"><div class="lbl">De performance</div><div class="val">Niveau mesurable : <em>nombre + unité</em></div></div>
+            <div class="meta-box"><div class="lbl">De contrainte</div><div class="val">Imposée de l'extérieur</div></div>
+          </div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Cette exigence est <strong>fonctionnelle</strong> : elle décrit la fonction que le système doit assurer, par exemple "permettre la rotation de la brosse". Celle-ci est une exigence de <strong>performance</strong> car elle est associée à un critère mesurable avec un niveau chiffré et une unité, ici une vitesse de X tr/min. Et celle-là est une exigence de <strong>contrainte</strong> : elle est imposée par le milieu extérieur ou le cahier des charges, comme l'encombrement ou la norme à respecter. »</p>
+          </div>
+          <div class="must"><div class="mh">✓ Incontournables</div>
+            <ul>
+              <li><strong>Performance = critère + niveau + unité.</strong> Si tu vois un nombre et une unité, c'est une performance.</li>
+              <li>Une exigence-fille ne crée pas une ligne séparée : elle <span class="kw">remplit les colonnes Critère / Niveau</span> de l'exigence-mère.</li>
+              <li>Toujours <strong>justifier ton classement</strong> en une phrase, ne jamais juste donner l'étiquette.</li>
+            </ul>
+          </div>
+          <div class="warn"><div class="wh">✕ Erreurs fréquentes</div>
+            <ul>
+              <li>Confondre fonctionnelle (« ce que ça fait ») et performance (« à quel niveau »).</li>
+              <li>Dire « contrainte » pour tout ce qu'on ne sait pas classer.</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Diagramme de contexte — interactions avec l'extérieur</span><span class="badge b-liaison">Contexte</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Question récurrente : <span class="kw">« qu'est-ce qui interagit avec le système ? »</span> et « repérez-les sur le plan ». Il faut lister les <strong>éléments du milieu extérieur</strong> et la nature de l'échange.</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Le système échange avec plusieurs éléments extérieurs : la <strong>source d'énergie</strong> (réseau électrique / batterie), l'<strong>utilisateur</strong> ou le système de commande, le <strong>support / bâti</strong> sur lequel il est fixé, et l'<strong>élément récepteur</strong> sur lequel il agit. Chaque interaction correspond à un flux d'énergie, de matière ou d'information que je peux repérer sur le plan d'ensemble. »</p>
+          </div>
+          <div class="must"><div class="mh">✓ Incontournables</div>
+            <ul>
+              <li>Citer l'<span class="kw">extérieur ET le flux associé</span> (énergie / matière / information).</li>
+              <li>Pointer physiquement sur le plan avec la baguette — le jury aime le lien diagramme ↔ plan.</li>
+              <li>Ne pas oublier les éléments « invisibles » sur le plan mais cités dans le texte (réservoir, hélice…).</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Flux : énergie / matière / information</span><span class="badge b-liaison">Flux</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">À partir du <span class="kw">diagramme de blocs internes (ibd)</span>, décrire les chaînes et repérer chaque bloc sur le plan.</p>
+          <div class="note-grid">
+            <div class="note-card"><h4>⚡ Énergie</h4><p>Électrique → mécanique. Chaîne : source → préactionneur → actionneur (moteur) → transmetteur (réducteur, vis-écrou, poulie-courroie) → effecteur.</p></div>
+            <div class="note-card"><h4>📦 Matière</h4><p>Ce qui est transformé / déplacé : plastique fondu, neige, tôle, filet… Entrée → action → sortie.</p></div>
+            <div class="note-card"><h4>📡 Information</h4><p>Capteurs → calculateur → commande. Position, vitesse, pression mesurées et asservies.</p></div>
+          </div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« La chaîne d'énergie part de la source électrique, passe par le préactionneur puis le moteur qui convertit l'énergie électrique en énergie mécanique de rotation. Cette énergie est ensuite adaptée par le réducteur / la transmission, puis transmise à l'effecteur. En parallèle, la chaîne d'information acquiert la grandeur réglée via un capteur et la renvoie au calculateur. »</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Classes d'équivalence (groupes cinématiquement liés)</span><span class="badge b-liaison">Classes éq.</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">« Trouvez les ensembles à partir d'une pièce » / « rangez les pièces dans les mêmes classes ». Une <span class="kw">classe d'équivalence</span> = ensemble de pièces <strong>sans mouvement relatif</strong> entre elles (liées par encastrement).</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Je regroupe dans une même classe d'équivalence toutes les pièces qui sont <strong>encastrées entre elles</strong>, donc sans aucun degré de liberté relatif. Ici, l'arbre, la roue dentée clavetée et l'entretoise forment une seule classe d'équivalence car ils sont solidaires. Les liaisons que j'étudie ensuite sont les liaisons <strong>entre classes</strong>, pas entre pièces individuelles. »</p>
+          </div>
+          <div class="tip"><div class="th">💡 Astuce</div>On colorie mentalement chaque groupe d'une couleur : c'est la base pour le schéma cinématique <strong>minimal</strong> (un solide = une classe).</div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Fonctionnement global puis détaillé</span><span class="badge b-liaison">Fonctionnement</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body"><strong>Principe d'or de l'épreuve : du global vers le détail.</strong> Jamais l'inverse. C'est le différenciateur entre une note moyenne et une bonne note.</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Globalement, le système permet de [fonction principale]. L'énergie entre par [moteur], est transmise via [transmission] jusqu'à [effecteur] qui réalise [action]. Maintenant, si on entre dans le détail de la partie X : … » — on annonce le plan, puis on descend.</p>
+          </div>
+          <div class="warn"><div class="wh">✕ Erreurs fréquentes</div>
+            <ul>
+              <li>Plonger dans une liaison précise avant d'avoir donné la vue d'ensemble.</li>
+              <li>Réciter le plan sans <strong>répondre aux questions exactes du sujet</strong> dans l'ordre (certains jurys y tiennent absolument).</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- LIAISONS -->
+    <section class="section" id="s-liaisons">
+      <div class="section-head">
+        <div class="ico" style="background:var(--purple-bg);color:var(--purple)">🔗</div>
+        <h3>Liaisons mécaniques</h3>
+        <span class="cnt">7 liaisons + analyse</span>
+      </div>
+
+      <div class="tip"><div class="th">💡 Méthode d'analyse d'une liaison (4 points — à dire à chaque fois)</div>
+        Pour <strong>toute</strong> liaison, le jury attend la même structure : <strong>(1) Type de liaison</strong> + DDL · <strong>(2) Architecture / réalisation technologique</strong> (roulements, montage…) · <strong>(3) Surfaces fonctionnelles</strong> (cylindriques, planes, coniques) · <strong>(4) Conditions fonctionnelles</strong> : MiP (Mise en Position), MaP (Maintien en Position), TAM (Transmission des Actions Mécaniques) + étanchéité/lubrification.
+      </div>
+
+      <!-- Pivot -->
+      <div class="card">
+        <div class="card-head"><span class="ttl">Liaison Pivot</span><span class="badge b-liaison">1 DDL</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="liaison-meta">
+            <div class="meta-box"><div class="lbl">Degrés de liberté</div><div class="val">1 (1 rotation)</div>
+              <div class="dof-vis"><span class="dof free">Rx</span><span class="dof block">Ry</span><span class="dof block">Rz</span><span class="dof block">Tx</span><span class="dof block">Ty</span><span class="dof block">Tz</span></div>
+            </div>
+            <div class="meta-box"><div class="lbl">Mouvement autorisé</div><div class="val">Rotation autour de l'axe</div></div>
+            <div class="meta-box"><div class="lbl">Réalisation courante</div><div class="val">2 roulements, ou roulement + butée</div></div>
+          </div>
+          <p class="body"><strong>Surfaces fonctionnelles :</strong> cylindrique (centrage) + plane (arrêt axial). <strong>Réalisations vues aux oraux :</strong> 2 roulements à billes à contact radial, roulements à rouleaux coniques en <span class="kw">montage en O ou en X</span>, double rangée à contact oblique.</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Il s'agit d'une liaison <strong>pivot</strong> d'axe (…), elle autorise <strong>une seule rotation</strong> et bloque les 5 autres degrés de liberté. Elle est réalisée par <strong>deux roulements</strong> : le premier assure le centrage et un arrêt axial, le second complète le guidage. La <strong>mise en position</strong> est obtenue par les portées cylindriques de l'arbre dans les bagues intérieures ; le <strong>maintien en position</strong> axial est assuré par des épaulements et entretoises d'un côté, un écrou/circlips de l'autre. L'étanchéité est faite par joints à lèvres et la lubrification à la graisse / à l'huile. »</p>
+          </div>
+          <div class="must"><div class="mh">✓ Incontournables</div>
+            <ul>
+              <li>Préciser quel roulement <span class="kw">fait l'arrêt axial</span> (l'autre est « libre » pour la dilatation).</li>
+              <li>Savoir dire <strong>bague intérieure tournante → serrée</strong> sur l'arbre ; bague extérieure → glissée dans l'alésage.</li>
+              <li>Connaître le terme <span class="kw">« demi-pivot »</span> si un seul roulement (souvent piégé par le jury BdV).</li>
+            </ul>
+          </div>
+          <div class="warn"><div class="wh">✕ Erreurs fréquentes</div>
+            <ul>
+              <li>Oublier l'arrêt axial → la « pivot » devient en réalité pivot-glissant.</li>
+              <li>Inverser les montages O et X (voir fiche dédiée).</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Glissière -->
+      <div class="card">
+        <div class="card-head"><span class="ttl">Liaison Glissière</span><span class="badge b-liaison">1 DDL</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="liaison-meta">
+            <div class="meta-box"><div class="lbl">Degrés de liberté</div><div class="val">1 (1 translation)</div>
+              <div class="dof-vis"><span class="dof block">Rx</span><span class="dof block">Ry</span><span class="dof block">Rz</span><span class="dof free">Tx</span><span class="dof block">Ty</span><span class="dof block">Tz</span></div>
+            </div>
+            <div class="meta-box"><div class="lbl">Mouvement autorisé</div><div class="val">Translation suivant l'axe</div></div>
+            <div class="meta-box"><div class="lbl">Réalisation courante</div><div class="val">Colonnes de guidage, prisme, cannelures</div></div>
+          </div>
+          <p class="body"><strong>Surfaces fonctionnelles :</strong> deux contacts non parallèles à l'axe (un cylindre ne suffit pas seul — il faut bloquer la rotation, d'où colonnes multiples, prisme ou cannelures).</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« C'est une liaison <strong>glissière</strong> de direction (…), elle n'autorise qu'<strong>une translation</strong>. Pour empêcher la rotation, le guidage est réalisé par <strong>deux colonnes de guidage parallèles</strong> (ou par des cannelures longitudinales avec billes). Les surfaces fonctionnelles sont les portées cylindriques des colonnes ; le maintien se fait par les contacts répartis. »</p>
+          </div>
+          <div class="tip"><div class="th">💡 Piège classique</div>Une seule colonne cylindrique = pivot-glissant, PAS glissière. Il faut <strong>au moins deux appuis</strong> ou un profil non circulaire pour bloquer la rotation.</div>
+        </div></div>
+      </div>
+
+      <!-- Pivot glissant -->
+      <div class="card">
+        <div class="card-head"><span class="ttl">Liaison Pivot-glissant</span><span class="badge b-liaison">2 DDL</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="liaison-meta">
+            <div class="meta-box"><div class="lbl">Degrés de liberté</div><div class="val">2 (1 rot + 1 trans, même axe)</div>
+              <div class="dof-vis"><span class="dof free">Rx</span><span class="dof block">Ry</span><span class="dof block">Rz</span><span class="dof free">Tx</span><span class="dof block">Ty</span><span class="dof block">Tz</span></div>
+            </div>
+            <div class="meta-box"><div class="lbl">Mouvements autorisés</div><div class="val">Rotation + translation sur le même axe</div></div>
+            <div class="meta-box"><div class="lbl">Surface fonctionnelle</div><div class="val">Cylindrique (contact long)</div></div>
+          </div>
+          <p class="body">Réalisée par un simple <span class="kw">contact cylindrique</span> (piston/cylindre, arbre dans bague). Exemple oral : piston dans le cylindre d'une chambre de combustion.</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Liaison <strong>pivot-glissant</strong> d'axe (…) : elle autorise à la fois la rotation et la translation <strong>le long du même axe</strong>, soit 2 degrés de liberté. Elle est réalisée par un contact cylindrique de type arbre-alésage, avec un guidage suffisamment long pour éviter le basculement. »</p>
+          </div>
+          <div class="warn"><div class="wh">✕ Erreurs fréquentes</div><ul><li>Le confondre avec la pivot (pas d'arrêt axial ici) ou la glissière (ici la rotation est libre).</li></ul></div>
+        </div></div>
+      </div>
+
+      <!-- Rotule -->
+      <div class="card">
+        <div class="card-head"><span class="ttl">Liaison Rotule (sphérique)</span><span class="badge b-liaison">3 DDL</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="liaison-meta">
+            <div class="meta-box"><div class="lbl">Degrés de liberté</div><div class="val">3 (3 rotations)</div>
+              <div class="dof-vis"><span class="dof free">Rx</span><span class="dof free">Ry</span><span class="dof free">Rz</span><span class="dof block">Tx</span><span class="dof block">Ty</span><span class="dof block">Tz</span></div>
+            </div>
+            <div class="meta-box"><div class="lbl">Mouvements autorisés</div><div class="val">3 rotations, centre fixe</div></div>
+            <div class="meta-box"><div class="lbl">Surface fonctionnelle</div><div class="val">Sphérique</div></div>
+          </div>
+          <p class="body">Surface <span class="kw">sphérique</span>, centre commun. Apparaît souvent comme <strong>liaison équivalente d'un roulement</strong> (rotulage) ou en sphère-cylindre / sphère-plan dans les graphes de liaison (culbuteur, tige).</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Liaison <strong>rotule</strong> de centre (…) : elle autorise les 3 rotations et bloque les 3 translations. On la retrouve ici comme <strong>liaison équivalente</strong> d'un roulement qui autorise un léger <strong>rotulage</strong> (défaut d'alignement), ce que je modélise par une sphère-cylindre. »</p>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Appui plan -->
+      <div class="card">
+        <div class="card-head"><span class="ttl">Liaison Appui-plan</span><span class="badge b-liaison">3 DDL</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="liaison-meta">
+            <div class="meta-box"><div class="lbl">Degrés de liberté</div><div class="val">3 (2 trans + 1 rot)</div>
+              <div class="dof-vis"><span class="dof block">Rx</span><span class="dof block">Ry</span><span class="dof free">Rz</span><span class="dof free">Tx</span><span class="dof free">Ty</span><span class="dof block">Tz</span></div>
+            </div>
+            <div class="meta-box"><div class="lbl">Mouvements autorisés</div><div class="val">2 translations dans le plan + 1 rotation normale</div></div>
+            <div class="meta-box"><div class="lbl">Surface fonctionnelle</div><div class="val">Plane</div></div>
+          </div>
+          <p class="body">Surface <span class="kw">plane</span>. Brique de base de l'encastrement : <strong>appui plan + centrage court</strong> = mise en position complète d'un carter.</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« L'appui-plan bloque la translation normale au plan et les deux rotations de basculement : il <strong>met en position</strong> en orientation. On le complète par un <strong>centrage</strong> (court ou long) pour bloquer les translations dans le plan. »</p>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Hélicoïdale -->
+      <div class="card">
+        <div class="card-head"><span class="ttl">Liaison Hélicoïdale (vis-écrou)</span><span class="badge b-liaison">1 DDL</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="liaison-meta">
+            <div class="meta-box"><div class="lbl">Degrés de liberté</div><div class="val">1 (rot et trans liées par le pas)</div></div>
+            <div class="meta-box"><div class="lbl">Particularité</div><div class="val">Rotation et translation non indépendantes</div></div>
+            <div class="meta-box"><div class="lbl">Relation</div><div class="val">Pas <em>p</em> par tour</div></div>
+          </div>
+          <p class="body">1 seul DDL car la translation est <span class="kw">liée à la rotation par le pas</span>. C'est le cœur des systèmes de transformation de mouvement (vérins électriques, vis à billes).</p>
+          <div class="formula-block">Relation translation / rotation : $$ x = \frac{p}{2\pi}\,\theta \qquad\text{soit}\qquad V = \frac{p}{2\pi}\,\omega $$</div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Liaison <strong>hélicoïdale</strong> : un seul degré de liberté, car la translation et la rotation sont <strong>couplées par le pas</strong> de l'hélice. Pour un tour de vis, l'écrou avance d'un pas. C'est ce qui permet de <strong>transformer un mouvement de rotation en translation</strong>. »</p>
+          </div>
+          <div class="tip"><div class="th">💡 Couple / effort (souvent demandé)</div>Relation couple-effort axial dans une hélicoïdale : à exprimer via le pas et le rendement — utile en partie 2 pour le freinage/maintien (irréversibilité si pas faible).</div>
+        </div></div>
+      </div>
+
+      <!-- Encastrement -->
+      <div class="card">
+        <div class="card-head"><span class="ttl">Liaison Encastrement (complète)</span><span class="badge b-liaison">0 DDL</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="liaison-meta">
+            <div class="meta-box"><div class="lbl">Degrés de liberté</div><div class="val">0 — aucun mouvement relatif</div>
+              <div class="dof-vis"><span class="dof block">Rx</span><span class="dof block">Ry</span><span class="dof block">Rz</span><span class="dof block">Tx</span><span class="dof block">Ty</span><span class="dof block">Tz</span></div>
+            </div>
+            <div class="meta-box"><div class="lbl">MiP typique</div><div class="val">Appui plan + centrage court / long</div></div>
+            <div class="meta-box"><div class="lbl">MaP typique</div><div class="val">Vis, clavette, frettage, écrou</div></div>
+          </div>
+          <p class="body">À décortiquer avec le triptyque <span class="kw">MiP / MaP / TAM</span> — c'est LA question favorite du jury sur les carters et les roues dentées sur arbre.</p>
+          <table class="cmp">
+            <tr><th>Élément</th><th>Solution</th><th>Exemple oral</th></tr>
+            <tr><td><strong>MiP</strong> (orientation + position)</td><td>Appui plan + centrage court (carter) ou centrage long (roue)</td><td>Carters moteur, roue clavetée</td></tr>
+            <tr><td><strong>MaP</strong> (maintien)</td><td>Vis, clavette + écrou, frettage / ajustement serré</td><td>Roue frettée, écrou + rondelle</td></tr>
+            <tr><td><strong>TAM</strong> (transmission couple)</td><td>Obstacle (clavette, cannelures) ou adhérence (serrage, frettage)</td><td>Clavette = obstacle ; frettage = adhérence</td></tr>
+          </table>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« C'est un <strong>encastrement</strong> : aucun degré de liberté. La <strong>mise en position</strong> est réalisée par un appui plan associé à un centrage court (élimination des 5 degrés). Le <strong>maintien en position</strong> est assuré par des vis. La <strong>transmission du couple</strong> se fait par obstacle via une clavette — ou par adhérence dans le cas d'un frettage. Pour le montage fretté, on chauffe l'alésage et on refroidit l'arbre à l'azote liquide avant emmanchement. »</p>
+          </div>
+          <div class="must"><div class="mh">✓ Incontournables</div>
+            <ul>
+              <li>Distinguer <span class="kw">centrage court</span> (L/D petit, complète un appui plan) et <span class="kw">centrage long</span> (L/D grand, se suffit en orientation).</li>
+              <li>Savoir dire si le TAM est par <strong>obstacle</strong> ou par <strong>adhérence</strong>.</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Montage O / X -->
+      <div class="card">
+        <div class="card-head"><span class="ttl">Montage en O vs montage en X (roulements coniques)</span><span class="badge b-liaison">Montage</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Question piège classique sur les <span class="kw">roulements à rouleaux coniques</span> ou à contact oblique, montés par paire.</p>
+          <table class="cmp">
+            <tr><th></th><th>Montage en O (en dos-à-dos)</th><th>Montage en X (face-à-face)</th></tr>
+            <tr><td>Sommets des cônes</td><td>Vers l'extérieur</td><td>Vers l'intérieur</td></tr>
+            <tr><td>Empattement</td><td><strong>Grand</strong> → rigide au basculement</td><td>Petit</td></tr>
+            <tr><td>Usage</td><td>Charges avec porte-à-faux, rigidité élevée</td><td>Charges centrées, arbre court</td></tr>
+            <tr><td>Réglage du jeu</td><td>Sur la bague extérieure</td><td>Sur la bague intérieure</td></tr>
+          </table>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Ces deux roulements coniques sont en <strong>montage en O</strong> : les sommets des cônes pointent vers l'extérieur, ce qui donne un <strong>grand empattement entre les points de contact</strong> et donc une bonne rigidité au basculement. C'est adapté car l'arbre subit ici des efforts en porte-à-faux. »</p>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ETANCHEITE -->
+    <section class="section" id="s-etanch">
+      <div class="section-head">
+        <div class="ico" style="background:var(--cyan-bg);color:var(--cyan)">💧</div>
+        <h3>Étanchéité &amp; Lubrification</h3>
+        <span class="cnt">2 fiches</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Solutions d'étanchéité</span><span class="badge b-liaison">Étanchéité</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Distinguer <span class="kw">étanchéité statique</span> (entre 2 pièces fixes) et <span class="kw">dynamique</span> (entre pièces en mouvement relatif).</p>
+          <div class="note-grid">
+            <div class="note-card"><h4>🔵 Joint à lèvre</h4><p>Étanchéité <strong>dynamique</strong> sur arbre tournant. La lèvre frotte sur l'arbre, ressort de rappel. Retient l'huile / exclut les poussières.</p></div>
+            <div class="note-card"><h4>⬛ Joint plat / torique</h4><p>Étanchéité <strong>statique</strong> entre deux parties de carter, plan de joint.</p></div>
+            <div class="note-card"><h4>🌀 Chicane / déflecteur</h4><p>Étanchéité dynamique <strong>sans contact</strong> (pas d'usure), par effet centrifuge.</p></div>
+          </div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« L'étanchéité <strong>dynamique</strong> de l'arbre tournant est assurée par un <strong>joint à lèvre</strong>, dont la lèvre en élastomère frotte sur l'arbre et est plaquée par un ressort. L'étanchéité <strong>statique</strong> entre les deux carters est obtenue par un joint plat au niveau du plan de joint. »</p>
+          </div>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Lubrification</span><span class="badge b-liaison">Lubrification</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body"><strong>Graisse</strong> (roulements « étanches à vie », faible vitesse) vs <strong>huile</strong> (bain d'huile, barbotage, circulation — vitesses/températures élevées).</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« La lubrification des roulements est faite <strong>à la graisse</strong> car ils sont étanches à vie et à faible vitesse — ou <strong>à l'huile par barbotage</strong> dans un carter pour les pièces rapides, ce qui assure aussi le refroidissement. »</p>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- SCHEMAS -->
+    <section class="section" id="s-schemas">
+      <div class="section-head">
+        <div class="ico" style="background:var(--amber-bg);color:var(--amber)">✏️</div>
+        <h3>Schémas (cinématique, architectural, technologique)</h3>
+        <span class="cnt">2 fiches</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Les 3 schémas à distinguer</span><span class="badge b-liaison">Schémas</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <table class="cmp">
+            <tr><th>Schéma</th><th>Ce qu'il montre</th><th>Pièces sans mvt relatif</th></tr>
+            <tr><td><strong>Technologique</strong></td><td>Nature et agencement des composants (réducteur, roulements détaillés…)</td><td>Distinguées</td></tr>
+            <tr><td><strong>Architectural</strong></td><td>Nature + position des liaisons élémentaires</td><td>NON distinguées</td></tr>
+            <tr><td><strong>Cinématique minimal</strong></td><td>Mouvements relatifs entre classes d'équivalence (mobilités)</td><td>NON distinguées (1 classe = 1 solide)</td></tr>
+          </table>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Le schéma cinématique <strong>minimal</strong> ne représente pas la réalisation technologique mais uniquement les <strong>mobilités</strong> : je remplace chaque liaison entre classes par sa liaison équivalente normalisée. Deux pièces sans mouvement relatif appartiennent à la même classe et ne sont donc qu'un seul solide sur le schéma. »</p>
+          </div>
+          <div class="must"><div class="mh">✓ Incontournables</div>
+            <ul>
+              <li><strong>Soigner le tracé</strong> : propre, lisible, en couleur si possible (la qualité graphique est notée).</li>
+              <li>Respecter les <span class="kw">symboles normalisés</span> des liaisons.</li>
+              <li>Si on se rate, on peut <strong>demander à le refaire</strong> — beaucoup de jurys l'acceptent.</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Hyperstatisme</span><span class="badge b-liaison">Hyperstatisme</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Souvent demandé après le schéma cinématique. Degré d'hyperstatisme :</p>
+          <div class="formula-block">$$ h = m + 6\,c - r_c \qquad\text{ou par les inconnues : } h = I_s - r_c + m_u $$<br>avec $m$ mobilité, $c$ nombre de cycles indépendants, $r_c$ rang du système, $I_s$ inconnues statiques.</div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Pour déterminer l'hyperstatisme, je compte les degrés de liberté de la chaîne. Si le jury ne veut pas la formule, je raisonne <strong>direction par direction</strong> : je vérifie quelles translations/rotations sont bloquées plusieurs fois de façon redondante — chaque blocage surabondant ajoute un degré d'hyperstatisme. Un système hyperstatique est plus rigide mais exige une fabrication plus précise. »</p>
+          </div>
+          <div class="tip"><div class="th">💡 Réponse rapide attendue</div>Certains jurys veulent le raisonnement <strong>par les DDL bloqués en double</strong>, pas la formule. Sache faire les deux.</div>
+        </div></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ PARTIE 2 ============ -->
+  <section class="panel" id="p2" data-title="Modélisation">
+    <div class="part-banner pb-2">
+      <h2>Partie 2 — Comportement / Modélisation mécanique</h2>
+      <p class="sub">Mettre en place une modélisation et un paramétrage, énoncer les hypothèses et isolements, appliquer le bon théorème, conclure. Noté <strong>/7,5</strong> (bonus possible). C'est la partie qui fait la différence : <strong>la démarche compte autant que le résultat</strong>.</p>
+      <span class="timing">⏱ ~20 min · poser hypothèses + isolement + théorème AVANT de calculer</span>
+    </div>
+
+    <section class="section" id="s-demarche">
+      <div class="section-head">
+        <div class="ico" style="background:var(--purple-bg);color:var(--purple)">🧭</div>
+        <h3>Démarche-type de modélisation</h3>
+        <span class="cnt">1 fiche-clé</span>
+      </div>
+      <div class="card open">
+        <div class="card-head"><span class="ttl">Le rituel à réciter avant tout calcul</span><span class="badge b-meca">Méthode</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="timeline">
+            <div class="tl-step"><h4>1 · Système isolé</h4><p>« J'isole [tel ensemble / telle classe d'équivalence] ». Toujours nommer précisément.</p></div>
+            <div class="tl-step"><h4>2 · Bilan des Actions Mécaniques Extérieures (BAME)</h4><p>Lister chaque action : poids, réactions de liaison, effort moteur/résistant, ressort, pression, frottement.</p></div>
+            <div class="tl-step"><h4>3 · Hypothèses (justifiées !)</h4><p>Statique si vitesse faible / accélération négligeable ; liaisons parfaites ; problème plan ; symétrie.</p></div>
+            <div class="tl-step"><h4>4 · Théorème + point de calcul</h4><p>Annoncer : « j'applique le TRS / TMS / PFD / TEC au point (…) en projection sur (…) ».</p></div>
+            <div class="tl-step"><h4>5 · Mise en équation → résolution → conclusion</h4><p>Compter inconnues vs équations, résoudre, puis <strong>commenter physiquement</strong> le résultat.</p></div>
+          </div>
+          <div class="warn"><div class="wh">✕ Erreurs fréquentes (vues aux oraux)</div>
+            <ul>
+              <li>Écrire un résultat sans le paramétrage ni la démarche → le jury ne peut pas valider.</li>
+              <li>Notations bâclées : écrire <code>Ec</code> au lieu de $E_c(33/E)$, oublier le repère galiléen, le solide de référence.</li>
+              <li>Oublier d'<strong>énoncer les hypothèses</strong> (le jury les réclame systématiquement).</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="section" id="s-theoremes">
+      <div class="section-head">
+        <div class="ico" style="background:var(--accent-bg,rgba(88,166,255,.12));color:var(--accent)">∑</div>
+        <h3>Théorèmes &amp; lois de comportement</h3>
+        <span class="cnt">6 fiches</span>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">PFS / PFD — Principe Fondamental</span><span class="badge b-meca">PFS/PFD</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="formula-block">$$\text{TRS : } \sum \vec{F}_{ext} = \vec{0} \qquad \text{TMS : } \sum \vec{M}_{A,ext} = \vec{0}$$ $$\text{PFD : } \sum \vec{F}_{ext} = m\,\vec{a}_G \qquad \sum \vec{M}_{A,ext} = \vec{\delta}_A$$</div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Comme la vitesse est faible et l'accélération négligeable, je me place en <strong>statique</strong> et j'applique le PFS à l'ensemble isolé. J'écris le <strong>théorème de la résultante statique</strong> en projection, puis le <strong>théorème du moment statique</strong> au point (…) bien choisi pour éliminer les inconnues de liaison qui m'intéressent le moins. »</p>
+          </div>
+          <div class="tip"><div class="th">💡 Choix du point</div>Toujours choisir le point de calcul du moment pour <strong>annuler le bras de levier</strong> des inconnues parasites.</div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">TEC — Théorème de l'Énergie Cinétique</span><span class="badge b-meca">TEC</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="formula-block">$$\frac{dE_c}{dt} = P_{ext} + P_{int}$$ Pour un ensemble de solides indéformables à liaisons parfaites : $P_{int}=0$.</div>
+          <p class="body">Idéal pour relier directement <span class="kw">couple moteur</span> et grandeurs cinématiques quand on ne veut pas les efforts de liaison. Penser à l'<span class="kw">inertie équivalente</span> $J_{eq}$.</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Pour trouver le couple moteur sans passer par toutes les liaisons, j'applique le <strong>théorème de l'énergie cinétique</strong> à l'ensemble. Je calcule la puissance extérieure (couple moteur, couple résistant, poids), la puissance des actions intérieures est nulle car les liaisons sont parfaites. Je ramène les inerties sur l'arbre moteur via le <strong>rapport de réduction</strong> pour obtenir une inertie équivalente $J_{eq}$. »</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Lois de Coulomb (frottement) &amp; couple transmissible</span><span class="badge b-meca">Frottement</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Au cœur des sujets <strong>frein à disque, embrayage, synchroniseur, brosse</strong>. Hypothèses : limite du glissement + pression uniforme.</p>
+          <div class="formula-block">Adhérence : $\|\vec{T}\| \le f\,\|\vec{N}\|$ · Glissement : $\|\vec{T}\| = f\,\|\vec{N}\|$, opposé à la vitesse.<br><br>Couple transmissible (disque, pression uniforme) : $$C = f\,F\,\frac{R_{ext}+R_{int}}{2}$$ Sur surface conique → passer par une <strong>intégrale</strong> (la formule du disque ne s'applique plus).</div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Je modélise le contact à la <strong>limite du glissement</strong> avec les lois de Coulomb : l'effort tangentiel vaut $f$ fois l'effort normal. En supposant la <strong>pression uniforme</strong>, j'intègre sur la surface de contact pour obtenir le couple transmissible. Si le contact est conique, je ne peux pas utiliser la formule du disque, je refais l'intégrale sur la géométrie réelle. »</p>
+          </div>
+          <div class="tip"><div class="th">💡 Levier pédagogique</div>Pour augmenter le couple transmissible : jouer sur <strong>f (matériaux)</strong>, l'<strong>effort presseur</strong> (technologie du vérin, bras de levier) ou le <strong>rayon moyen</strong> de la surface de contact.</div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Loi entrée/sortie &amp; fermeture géométrique</span><span class="badge b-meca">Cinématique</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Pour relier deux paramètres (ex : course crémaillère ↔ angle d'inclinaison, bielle-manivelle). Méthode : <span class="kw">fermeture géométrique</span> (somme vectorielle = 0) puis projection.</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« J'établis la relation entrée/sortie par <strong>fermeture géométrique</strong> : j'écris que la somme des vecteurs de la chaîne fermée est nulle, je projette sur deux axes, et j'élimine les paramètres intermédiaires. Pour la vitesse, je <strong>dérive</strong> la loi entrée/sortie ; pour l'accélération, je dérive une seconde fois. »</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Rapport de réduction / transmission</span><span class="badge b-meca">Transmission</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Engrenages, poulie-courroie, vis-écrou, et le redoutable <span class="kw">train épicycloïdal</span> (formule de Willis).</p>
+          <div class="formula-block">Engrenage : $r = \dfrac{\omega_s}{\omega_e} = \pm\dfrac{Z_{menantes}}{Z_{menées}}$.<br>Train épi (Willis) : $\dfrac{\omega_{planétaire1}-\omega_{ps}}{\omega_{planétaire2}-\omega_{ps}} = \lambda$ (raison basique).</div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Je calcule le rapport de transmission en faisant le produit des rapports des nombres de dents. Pour le train épicycloïdal, j'utilise la <strong>relation de Willis</strong> en me plaçant dans le repère du <strong>porte-satellites</strong>, après avoir précisé l'hypothèse de roulement sans glissement aux engrènements. »</p>
+          </div>
+          <div class="tip"><div class="th">💡 Conclusion attendue</div>Sur les sujets « peut-on remplacer le train épi par un train simple ? » → conclure en comparant <strong>rapport obtenu vs rapport voulu</strong> et l'encombrement/coaxialité.</div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Roulements : durée de vie &amp; charge équivalente</span><span class="badge b-meca">Roulements</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="formula-block">Durée de vie : $$ L_{10} = \left(\frac{C}{P}\right)^{n} \quad (n=3 \text{ billes},\ n=10/3 \text{ rouleaux})$$ Charge équivalente : $P = X\,F_r + Y\,F_a$.</div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Je calcule la <strong>charge équivalente</strong> $P = X F_r + Y F_a$ avec les coefficients du roulement, puis j'en déduis la <strong>durée de vie</strong> $L_{10}$ à partir de la charge dynamique de base $C$. Le contrepoids modifie la charge radiale, donc directement la durée de vie. »</p>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="section" id="s-rdm">
+      <div class="section-head">
+        <div class="ico" style="background:var(--cyan-bg);color:var(--cyan)">🔩</div>
+        <h3>RDM &amp; dimensionnement</h3>
+        <span class="cnt">2 fiches</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Sollicitations simples (traction, flexion, torsion, cisaillement)</span><span class="badge b-meca">RDM</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Souvent en bonus : estimer un effort de coupe (cisaillement), une contrainte sur un disque de frein, le matage d'une goupille.</p>
+          <div class="formula-block">Cisaillement : $\tau = \dfrac{T}{S}$ · Traction : $\sigma = \dfrac{N}{S}$ · Torsion : $\tau = \dfrac{C}{I_0/v}$ · Flexion : $\sigma = \dfrac{M_f}{I/v}$.</div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Je donne la <strong>démarche et les formules</strong> sans forcément résoudre : je modélise la pièce comme une poutre, j'identifie la sollicitation dominante — ici du cisaillement — j'écris la contrainte tangentielle et je la compare à la résistance admissible du matériau. Attention, la découpe se faisant des deux côtés, il faut un <strong>facteur 2</strong> sur la section cisaillée. »</p>
+          </div>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Choix d'actionneur (à partir des efforts)</span><span class="badge b-meca">Actionneur</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">À partir du couple/effort calculé et d'un <span class="kw">trapèze de vitesse</span>, déterminer la valeur dimensionnante puis le type de moteur.</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Le trapèze de vitesse me donne l'accélération dans la phase transitoire, donc le couple maximal à fournir. Je dimensionne l'actionneur sur ce <strong>point le plus défavorable</strong>. Vu les efforts et le besoin de précision, un moteur (MCC / pas-à-pas / brushless) est pertinent car… »</p>
+          </div>
+        </div></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ PARTIE 3 ============ -->
+  <section class="panel" id="p3" data-title="Conception &amp; Matériaux">
+    <div class="part-banner pb-3">
+      <h2>Partie 3 — Procédés d'obtention &amp; Conception</h2>
+      <p class="sub">Lire un dessin de définition, interpréter les spécifications GPS (dimensionnelles + géométriques), justifier matériau et brut, décrire l'usinage des surfaces fonctionnelles. Noté <strong>/6</strong>. Donnée en direct par le jury (10 min de prépa). Le <strong>vocabulaire technique</strong> y est décisif.</p>
+      <span class="timing">⏱ ~20 min · vocabulaire d'usinage exact = points faciles</span>
+    </div>
+
+    <section class="section" id="s-gps">
+      <div class="section-head">
+        <div class="ico" style="background:var(--cyan-bg);color:var(--cyan)">📐</div>
+        <h3>Cotation GPS &amp; tolérances géométriques</h3>
+        <span class="cnt">5 fiches</span>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Lire une spécification géométrique (cadre de tolérance)</span><span class="badge b-fab">GPS</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Le jury veut souvent <span class="kw">« les phrases exactes »</span>. Structure d'une spécification : <strong>élément tolérancé</strong> + <strong>type</strong> + <strong>valeur (zone)</strong> + <strong>références</strong>.</p>
+          <div class="oral"><div class="oh">🎙 Formulation-type (à calquer)</div>
+            <p class="quote">« <strong>La surface réelle</strong> [élément tolérancé] <strong>doit être comprise entre deux</strong> [plans parallèles / cylindres coaxiaux / …] <strong>distants de</strong> [valeur] <strong>par rapport à</strong> [référence(s) A, B…]. » — On adapte juste le type de zone selon la spécification.</p>
+          </div>
+          <div class="must"><div class="mh">✓ Incontournables</div>
+            <ul>
+              <li>Toujours dire <strong>élément tolérancé → zone de tolérance → référence</strong>, dans cet ordre.</li>
+              <li>Distinguer spécification <span class="kw">sans référence</span> (forme) et <span class="kw">avec référence</span> (orientation/position).</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Spécifications de FORME (sans référence)</span><span class="badge b-fab">Forme</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <table class="cmp">
+            <tr><th>Spécification</th><th>Zone de tolérance</th><th>Formulation orale</th></tr>
+            <tr><td><strong>Planéité</strong></td><td>Entre 2 plans parallèles distants de <em>t</em></td><td>« La surface doit être comprise entre 2 plans parallèles distants de t »</td></tr>
+            <tr><td><strong>Rectitude</strong></td><td>Entre 2 droites (ou dans un cylindre) distantes de <em>t</em></td><td>« La ligne doit être comprise entre 2 droites parallèles… »</td></tr>
+            <tr><td><strong>Cylindricité</strong></td><td>Entre 2 cylindres coaxiaux d'écart radial <em>t</em></td><td>« La surface doit être comprise entre 2 cylindres coaxiaux distants radialement de t »</td></tr>
+            <tr><td><strong>Circularité</strong></td><td>Entre 2 cercles concentriques (dans un plan)</td><td>« Dans chaque section, entre 2 cercles concentriques distants de t »</td></tr>
+          </table>
+          <div class="tip"><div class="th">💡 Repère visuel</div>Pas de référence dans le cadre = <strong>spécification de forme</strong>. Aucune lettre A/B/C.</div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Spécifications d'ORIENTATION &amp; POSITION (avec référence)</span><span class="badge b-fab">Orient./Pos.</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <table class="cmp">
+            <tr><th>Spécification</th><th>Type</th><th>Formulation orale</th></tr>
+            <tr><td><strong>Parallélisme</strong></td><td>Orientation</td><td>« …entre 2 plans parallèles à la référence A, distants de t »</td></tr>
+            <tr><td><strong>Perpendicularité</strong></td><td>Orientation</td><td>« …entre 2 plans perpendiculaires à A, distants de t »</td></tr>
+            <tr><td><strong>Localisation</strong></td><td>Position</td><td>« L'axe doit être dans un cylindre Ø t centré sur la position théorique définie par cotes encadrées, par rapport à A, B, C »</td></tr>
+            <tr><td><strong>Coaxialité</strong></td><td>Position</td><td>« L'axe doit être dans un cylindre Ø t coaxial à la référence A »</td></tr>
+            <tr><td><strong>Concentricité</strong></td><td>Position</td><td>« Le centre doit être dans un cercle Ø t centré sur A »</td></tr>
+          </table>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Cette localisation de l'axe des perçages se lit : l'axe réel doit se trouver dans un <strong>cylindre de diamètre t</strong>, dont l'axe est à la <strong>position théorique exacte</strong> donnée par les cotes encadrées, le tout <strong>par rapport au système de références A (primaire), B (secondaire), C (tertiaire)</strong>. »</p>
+          </div>
+          <div class="must"><div class="mh">✓ Incontournables</div>
+            <ul>
+              <li>Savoir hiérarchiser les références : <span class="kw">primaire / secondaire / tertiaire</span> (ordre = ordre de mise en position).</li>
+              <li>Reconnaître une <strong>référence commune A-B</strong> (zone commune sur deux portées).</li>
+              <li>Localisation = cotes <strong>encadrées</strong> (théoriques exactes), pas tolérancées.</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Maximum de matière (Ⓜ) &amp; exigence d'enveloppe (Ⓔ)</span><span class="badge b-fab">Maxi matière</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body"><strong>LA question qui revient à chaque oral.</strong> Beaucoup de candidats « bluffent » — sache vraiment l'expliquer.</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« L'exigence du <strong>maximum de matière</strong> Ⓜ traduit une condition de <strong>montabilité</strong>. L'idée : quand la pièce s'écarte de son état maximum de matière (arbre plus fin, alésage plus large), il reste de la place, donc on peut <strong>transférer ce surplus en tolérance géométrique</strong>. La tolérance de position autorisée <strong>augmente</strong> quand la pièce s'éloigne du maxi matière. C'est pertinent quand la fonction est l'assemblage, car ça élargit l'intervalle de fabrication sans compromettre le montage. »</p>
+          </div>
+          <div class="must"><div class="mh">✓ Incontournables</div>
+            <ul>
+              <li>Maxi matière = <span class="kw">condition d'assemblage / montabilité</span>, pas de précision fonctionnelle fine.</li>
+              <li><strong>Enveloppe Ⓔ</strong> : la pièce doit rester dans l'enveloppe du cylindre parfait au maxi matière (lie dimension et forme).</li>
+              <li>Le « bonus » de tolérance vient de l'écart au maxi matière.</li>
+            </ul>
+          </div>
+          <div class="warn"><div class="wh">✕ Erreur fréquente</div><ul><li>Dire que le maxi matière sert à « avoir plus de matière » — non, c'est l'état où la pièce <strong>pèse le plus</strong> (arbre le plus gros / alésage le plus petit) et sert la <strong>montabilité</strong>.</li></ul></div>
+        </div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="ttl">Ajustements (ex : Ø18 H7) &amp; vérification</span><span class="badge b-fab">Ajustement</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Décoder une cote type <span class="kw">Ø18 H7</span> et choisir l'arbre conjugué (serré / glissant). Question quasi systématique.</p>
+          <div class="note-grid">
+            <div class="note-card"><h4>Lettre (H, g, p…)</h4><p>Position de l'IT. <strong>Majuscule = alésage</strong>, minuscule = arbre. H = alésage de référence (IT au-dessus du nominal).</p></div>
+            <div class="note-card"><h4>Chiffre (7, 6…)</h4><p>Qualité = largeur de l'IT. Petit chiffre = précis.</p></div>
+            <div class="note-card"><h4>Type d'ajustement</h4><p>Serré (frette, p/s) · glissant (g/h) · avec jeu. Selon la fonction (guidage vs encastrement).</p></div>
+          </div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Ø18 H7 désigne un <strong>alésage</strong> de diamètre nominal 18, de qualité 7, dont l'intervalle de tolérance est <strong>au-dessus de la cote nominale</strong> (H = alésage de référence). Pour un montage serré (frettage), je choisis un arbre dont la cote est telle que, <strong>dans le pire des cas</strong>, le diamètre de l'arbre reste supérieur à celui de l'alésage. Je le vérifie sur le tableau d'ajustements. »</p>
+          </div>
+          <div class="tip"><div class="th">💡 Moyen de contrôle</div>Pour vérifier une cote H7 : <strong>calibre / tampon "entre / n'entre pas"</strong> (et non un pied à coulisse, trop imprécis). Pour une cote ample : pied à coulisse suffit.</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="section" id="s-materiaux">
+      <div class="section-head">
+        <div class="ico" style="background:var(--amber-bg);color:var(--amber)">🪨</div>
+        <h3>Matériaux &amp; obtention du brut</h3>
+        <span class="cnt">3 fiches</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Choix matériau : fonte / acier / alliage d'aluminium</span><span class="badge b-fab">Matériau</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <table class="cmp">
+            <tr><th>Matériau</th><th>Atouts</th><th>Quand le citer</th></tr>
+            <tr><td><strong>Fonte</strong></td><td>Bonne coulabilité (moulage), amortit les vibrations, peu chère, usinable</td><td>Carters, bâtis, boîtiers de différentiel</td></tr>
+            <tr><td><strong>Acier</strong></td><td>Résistance mécanique, traitements thermiques possibles</td><td>Arbres, pièces sollicitées, anti-corrosion (inox)</td></tr>
+            <tr><td><strong>Alliage d'aluminium</strong></td><td>Léger, conduit la chaleur</td><td>Quand le <strong>poids minimal</strong> est exigé (paramoteur, mobile)</td></tr>
+          </table>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« On choisit ici un <strong>alliage d'aluminium</strong> car l'exigence de performance impose une <strong>masse minimale</strong>. En contrepartie, il est plus cher et, comme le montre le document, son empreinte CO₂ de production est plus élevée que celle de la fonte — c'est un compromis. Pour un carter peu sollicité où le poids importe peu, la <strong>fonte moulée</strong> serait plus économique et amortirait mieux les vibrations. »</p>
+          </div>
+          <div class="tip"><div class="th">💡 Culture à connaître par cœur (déjà tombé !)</div>Masse volumique : acier ≈ 7 800 kg/m³, aluminium ≈ 2 700 kg/m³. Module de Young : acier ≈ 210 GPa, alu ≈ 70 GPa.</div>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Obtention du brut : moulage / forgeage</span><span class="badge b-fab">Brut</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <table class="cmp">
+            <tr><th>Procédé</th><th>Principe</th><th>Indices "il faut le choisir si…"</th></tr>
+            <tr><td><strong>Moulage</strong></td><td>Métal liquide dans un moule (+ noyau pour formes creuses)</td><td>Formes complexes, grande série, fonte/alu, carter</td></tr>
+            <tr><td><strong>Forgeage</strong></td><td>Déformation plastique, fibrage</td><td>Pièces très sollicitées, bonne tenue mécanique</td></tr>
+            <tr><td><strong>Barre normalisée</strong></td><td>Cylindre du commerce usiné</td><td>Arbres simples, petite série</td></tr>
+          </table>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Le brut est obtenu par <strong>moulage</strong> : la forme est complexe et la série justifie un moule. Je dessine le brut en ajoutant les <strong>surépaisseurs d'usinage</strong> sur les surfaces fonctionnelles, les <strong>dépouilles</strong> pour le démoulage, et le <strong>plan de joint</strong>. Les formes creuses nécessitent un <strong>noyau</strong>. »</p>
+          </div>
+          <div class="must"><div class="mh">✓ Incontournables</div><ul><li>Penser <span class="kw">plan de joint</span>, <span class="kw">dépouille</span>, <span class="kw">surépaisseur d'usinage</span>, <span class="kw">noyau</span>.</li></ul></div>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Traitements thermiques</span><span class="badge b-fab">Traitement</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Trempe (durcit), revenu (réduit la fragilité après trempe), cémentation (durcit la surface en enrichissant en carbone). <strong>Question piège : à quel moment de la gamme ?</strong></p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« On place les traitements thermiques de durcissement (cémentation, trempe, revenu) <strong>entre l'ébauche et la finition</strong> : on ébauche, on traite pour obtenir la dureté, puis on <strong>rectifie</strong> les surfaces fonctionnelles pour rattraper les déformations dues au traitement. »</p>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="section" id="s-usinage">
+      <div class="section-head">
+        <div class="ico" style="background:var(--purple-bg);color:var(--purple)">⚙️</div>
+        <h3>Usinage : machines, opérations, gamme</h3>
+        <span class="cnt">3 fiches</span>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Opérations de tournage (vocabulaire exact)</span><span class="badge b-fab">Tour</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Pour une <strong>pièce de révolution</strong> (arbre) : la <span class="kw">pièce tourne</span>, l'outil avance. Maintien par <strong>mandrin (mors)</strong>.</p>
+          <div class="tag-row">
+            <span class="tag">Chariotage (Ø extérieur)</span>
+            <span class="tag">Dressage (face plane)</span>
+            <span class="tag">Alésage (Ø intérieur)</span>
+            <span class="tag">Perçage (axe)</span>
+            <span class="tag">Chanfreinage</span>
+            <span class="tag">Gorge / rainurage</span>
+            <span class="tag">Filetage</span>
+          </div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« La pièce étant de révolution, je l'usine sur un <strong>tour</strong> : elle est maintenue dans le <strong>mandrin</strong> et tourne, l'outil se déplace. Je réalise un <strong>dressage</strong> de la face, un <strong>chariotage</strong> pour le diamètre extérieur, un <strong>perçage</strong> dans l'axe puis un <strong>alésage</strong> pour la cote précise, et enfin un <strong>chanfrein</strong> pour faciliter le montage. »</p>
+          </div>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Fraisage &amp; choix de la machine (nombre d'axes)</span><span class="badge b-fab">Fraisage</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Pour les <strong>formes prismatiques / non révolution</strong> (méplats, surfaces planes, poches) : l'<span class="kw">outil tourne</span>, la pièce est fixe.</p>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Cette surface n'est pas de révolution, donc je passe en <strong>fraisage</strong> : c'est l'outil qui tourne et la pièce qui est bridée. Un méplat ou un perçage radial impose au minimum un fraisage <strong>3 axes</strong> ; si la géométrie est complexe avec plusieurs orientations, on passe à une machine <strong>4 ou 5 axes</strong> ou un <strong>centre d'usinage à outils tournants</strong>. »</p>
+          </div>
+          <div class="tip"><div class="th">💡 Logique du choix d'axes</div><strong>Révolution → tour 2 axes.</strong> Méplat/perçage hors axe → besoin d'un axe supplémentaire. Plusieurs faces en une phase → 4/5 axes (gain de précision : moins de reprises).</div>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Ordonnancer une gamme d'usinage</span><span class="badge b-fab">Gamme</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <p class="body">Le jury donne des étapes en désordre → les remettre dans l'ordre <strong>en justifiant par les spécifications</strong>.</p>
+          <div class="must"><div class="mh">✓ Règles d'ordonnancement</div>
+            <ul>
+              <li><strong>Surfaces de référence d'abord</strong> : la référence A se fait avant ce qui se cote par rapport à A (l'ordre suit la hiérarchie des références GPS).</li>
+              <li>Ébauche → (traitement thermique) → <strong>finition / rectification</strong> en dernier.</li>
+              <li>Regrouper les surfaces faites <strong>en une seule phase</strong> (même prise de pièce) → meilleure coaxialité/perpendicularité.</li>
+            </ul>
+          </div>
+          <div class="oral"><div class="oh">🎙 À dire au jury</div>
+            <p class="quote">« Je commence par usiner la <strong>surface de référence primaire A</strong>, car toutes les autres se positionnent par rapport à elle. J'enchaîne les surfaces référencées sur A dans l'ordre de la hiérarchie GPS. Les surfaces qui doivent être <strong>coaxiales</strong> sont réalisées dans la <strong>même phase</strong>, sans démontage, pour garantir la spécification. La finition des surfaces fonctionnelles se fait en dernier. »</p>
+          </div>
+        </div></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ PARTIE 0 : METHODE ============ -->
+  <section class="panel" id="p0" data-title="Méthode &amp; Notation">
+    <div class="part-banner pb-1">
+      <h2>Méthode globale &amp; grille de notation</h2>
+      <p class="sub">Le déroulé exact de l'épreuve, la répartition des points, et les comportements qui font gagner (ou perdre) des points indépendamment du contenu.</p>
+      <span class="timing">⏱ 55 min prépa (P1+P2) · ~40 min oral · puis P3 en direct (10+10 min)</span>
+    </div>
+
+    <section class="section" id="s-deroule">
+      <div class="section-head">
+        <div class="ico" style="background:var(--accent-bg,rgba(88,166,255,.12));color:var(--accent)">🗺️</div>
+        <h3>Déroulé &amp; documents</h3>
+        <span class="cnt">2 fiches</span>
+      </div>
+      <div class="card open">
+        <div class="card-head"><span class="ttl">Les 4 documents fournis</span><span class="badge b-liaison">Support</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="note-grid">
+            <div class="note-card"><h4>📄 Énoncé</h4><p>Sujet + questions à préparer + problématique.</p></div>
+            <div class="note-card"><h4>📊 Diaporama</h4><p>Ressources, mise en contexte, exigences.</p></div>
+            <div class="note-card"><h4>📐 Plan d'ensemble PDF</h4><p>Dessin d'ensemble (zoom CTRL+roulette).</p></div>
+            <div class="note-card"><h4>🧊 Modèle 3DXML</h4><p>Maquette 3D — <strong>logiciel à maîtriser AVANT</strong> (téléchargeable chez Dassault).</p></div>
+          </div>
+          <div class="warn"><div class="wh">✕ Contraintes matérielles</div>
+            <ul>
+              <li>Calculatrice, téléphone, appareil photo <strong>interdits</strong> → <strong>pas d'application numérique</strong>, donc plus de temps pour la démarche.</li>
+              <li>Interdit d'écrire sur les documents (brouillon fourni).</li>
+              <li>Le 3DXML peut être <strong>buggé</strong> (modèle SolidWorks) — savoir s'en passer.</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="ttl">Gestion du brouillon &amp; du temps</span><span class="badge b-liaison">Timing</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="must"><div class="mh">✓ Sur le brouillon</div>
+            <ul>
+              <li><strong>Pas de phrases</strong> : des schémas propres, lisibles, en couleur.</li>
+              <li>Paramétrage posé et adapté au type d'étude.</li>
+              <li>Isolements et théorèmes <strong>annoncés</strong>.</li>
+              <li>Hypothèses écrites (et justifiées) — surtout ne pas les oublier.</li>
+            </ul>
+          </div>
+          <div class="tip"><div class="th">⏱ Le piège n°1 des comptes-rendus</div><strong>Ne pas s'enliser en Partie 1.</strong> La quasi-totalité des candidats finissent la P2 en direct faute de temps. Va vite sur l'analyse, garde du temps pour la modélisation. Mieux vaut une P1 efficace qu'une P1 parfaite et une P2 vide.</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="section" id="s-grille">
+      <div class="section-head">
+        <div class="ico" style="background:var(--purple-bg);color:var(--purple)">🎯</div>
+        <h3>Grille de notation</h3>
+        <span class="cnt">officielle</span>
+      </div>
+      <div class="card open">
+        <div class="card-head"><span class="ttl">Répartition des points</span><span class="badge b-meca">/20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <table class="cmp">
+            <tr><th>Bloc</th><th>Points</th><th>Ce qui est évalué</th></tr>
+            <tr><td>Partie 1 — Analyse ensemble</td><td><strong>/6</strong></td><td>Système, solutions pluritechno, fonctionnement interne</td></tr>
+            <tr><td>Partie 2 — Modélisation</td><td><strong>/7,5</strong></td><td>Hypothèses, qualité modélisation, théorèmes, calculs, conclusion (bonus 1,5)</td></tr>
+            <tr><td>Partie 3 — Problématique</td><td><strong>/6</strong></td><td>Procédés, spécifications, surfaces fonctionnelles</td></tr>
+            <tr><td>Comportement global</td><td><strong>/2</strong></td><td>Passif/actif, clarté de l'exposé, discours structuré</td></tr>
+          </table>
+          <div class="oral"><div class="oh">🎯 Lecture stratégique</div>
+            <p>Les <strong>2 points de comportement</strong> + le <strong>bonus de 1,5</strong> en P2 se gagnent sans connaissance supplémentaire : juste avec un discours structuré, du vocabulaire exact et une démarche claire. C'est là que se rattrape une note moyenne.</p>
+          </div>
+        </div></div>
+      </div>
+      <div class="card open">
+        <div class="card-head"><span class="ttl">Comportement : ce qui fait gagner les 2 points</span><span class="badge b-meca">/2</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="must"><div class="mh">✓ Attitudes payantes</div>
+            <ul>
+              <li><strong>C'est toi qui mènes</strong> la présentation, tu gardes l'initiative et le fil conducteur.</li>
+              <li>Vocabulaire technique <strong>exact</strong> et systématique (le jury le note explicitement).</li>
+              <li>Réponses <strong>rapides et structurées</strong> : annonce → développement → conclusion.</li>
+              <li>Respecter l'<strong>ordre des questions</strong> du sujet (certains jurys y tiennent absolument).</li>
+              <li>Quand on bloque : poser une <strong>hypothèse justifiée</strong> et avancer, plutôt que rester muet.</li>
+            </ul>
+          </div>
+          <div class="warn"><div class="wh">✕ Ce qui coûte cher</div>
+            <ul>
+              <li>Être passif, attendre que le jury pose toutes les questions.</li>
+              <li>Valider du flou (« c'est à peu près ça ») → le jury sanctionne l'imprécision.</li>
+              <li>Mal gérer son temps et bâcler la P3.</li>
+              <li>« Bluffer » sur le maxi-matière sans le comprendre (parfois ça passe… souvent non).</li>
+            </ul>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="section" id="s-4etapes">
+      <div class="section-head">
+        <div class="ico" style="background:var(--cyan-bg);color:var(--cyan)">🪜</div>
+        <h3>Grille de lecture universelle (à appliquer à tout plan)</h3>
+        <span class="cnt">le réflexe</span>
+      </div>
+      <div class="card open">
+        <div class="card-head"><span class="ttl">La méthode en 4 temps</span><span class="badge b-fab">Réflexe</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>
+        <div class="card-body"><div class="card-body-inner">
+          <div class="timeline">
+            <div class="tl-step"><h4>1 · Lecture globale + diagnostic</h4><p>Quelle fonction ? Quelle énergie entre, quelle action sort ? Repérer entrée/sortie sur le plan. <strong>Global avant tout détail.</strong></p></div>
+            <div class="tl-step"><h4>2 · Analyse système (SysML)</h4><p>Exigences classées, interactions extérieures, flux, classes d'équivalence, liaisons (4 points), étanchéité, schéma cinématique.</p></div>
+            <div class="tl-step"><h4>3 · Modélisation mécanique</h4><p>Isolement → BAME → hypothèses justifiées → théorème (PFS/PFD/TEC) → équations → conclusion commentée.</p></div>
+            <div class="tl-step"><h4>4 · Fabrication / automatique</h4><p>Lire les spécifications GPS, justifier matériau + brut, décrire l'usinage des surfaces fonctionnelles, ordonner la gamme.</p></div>
+          </div>
+          <div class="tip"><div class="th">💡 Le mantra de l'épreuve</div><strong>« Du global vers le détail, jamais l'inverse. »</strong> C'est ce qui distingue une note moyenne d'une bonne note, dans chacune des 3 parties.</div>
+        </div></div>
+      </div>
+    </section>
+  </section>
+
+  <div class="no-result hidden" id="noResult">Aucune notion ne correspond à « <span id="nrTerm"></span> ».</div>
+
+  </main>
+</div>
+
+<footer>
+  Fiche de révision interactive — Oral de la planche SII · ENSAM Arts &amp; Métiers · CPGE PT<br>
+  Contenu calibré sur les comptes-rendus d'oraux 2020-2021 et le guide officiel « Comment aborder l'épreuve ». Réviser, c'est bien — s'entraîner à dire à voix haute, c'est ce qui paie.
+</footer>
+
+<script>
+/* ---------- THEME ---------- */
+const root=document.documentElement, tBtn=document.getElementById('themeBtn');
+function setTheme(light){
+  root.classList.toggle('light',light);
+  tBtn.textContent=light?'☀️':'🌙';
+}
+let lightMode=false;
+setTheme(lightMode);
+tBtn.addEventListener('click',()=>{lightMode=!lightMode;setTheme(lightMode);});
+
+/* ---------- TABS ---------- */
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+function activate(id){
+  tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===id));
+  panels.forEach(p=>p.classList.toggle('active',p.id===id));
+  buildSidebar(id);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+tabs.forEach(t=>t.addEventListener('click',()=>activate(t.dataset.tab)));
+
+/* ---------- SIDEBAR (dynamic per panel) ---------- */
+const sidebar=document.getElementById('sidebar');
+function buildSidebar(panelId){
+  const panel=document.getElementById(panelId);
+  const secs=panel.querySelectorAll('.section');
+  let html='<h3>Sur cette page</h3>';
+  secs.forEach(s=>{
+    const h=s.querySelector('.section-head h3').textContent;
+    html+=`<a class="side-link" data-target="${s.id}"><span class="side-dot"></span>${h}</a>`;
+  });
+  sidebar.innerHTML=html;
+  sidebar.querySelectorAll('.side-link').forEach(l=>{
+    l.addEventListener('click',()=>{
+      const el=document.getElementById(l.dataset.target);
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+}
+
+/* ---------- ACCORDION ---------- */
+document.querySelectorAll('.card-head').forEach(h=>{
+  h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+});
+
+/* ---------- SEARCH ---------- */
+const search=document.getElementById('search');
+const noResult=document.getElementById('noResult');
+const nrTerm=document.getElementById('nrTerm');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  const activePanel=document.querySelector('.panel.active');
+  if(!q){
+    activePanel.querySelectorAll('.card,.section').forEach(e=>e.classList.remove('hidden'));
+    activePanel.querySelectorAll('.card').forEach(c=>c.classList.remove('open'));
+    noResult.classList.add('hidden');
+    return;
+  }
+  let any=false;
+  activePanel.querySelectorAll('.section').forEach(sec=>{
+    let secHit=false;
+    sec.querySelectorAll('.card').forEach(card=>{
+      const txt=card.textContent.toLowerCase();
+      const hit=txt.includes(q);
+      card.classList.toggle('hidden',!hit);
+      if(hit){card.classList.add('open');secHit=true;any=true;}
+    });
+    sec.classList.toggle('hidden',!secHit);
+  });
+  noResult.classList.toggle('hidden',any);
+  nrTerm.textContent=search.value;
+});
+
+/* ---------- KATEX ---------- */
+function renderMath(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{
+      delimiters:[
+        {left:'$$',right:'$$',display:true},
+        {left:'$',right:'$',display:false}
+      ],
+      throwOnError:false
+    });
+  }
+}
+window.addEventListener('load',()=>{setTimeout(renderMath,150);});
+
+/* init */
+buildSidebar('p1');
+</script>
+</body>
+</html>
